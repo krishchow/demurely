@@ -1,0 +1,58 @@
+[
+  {
+    "input": "# comment\nexport A=\"hi # wow\" # end\nB='hello\n世界'\nEMPTY=\nURL=https://example.org\nC=abc#xyz",
+    "values": {
+      "A": "hi # wow",
+      "B": "hello\n世界",
+      "EMPTY": "",
+      "URL": "https://example.org",
+      "C": "abc#xyz"
+    }
+  },
+  {
+    "input": "A=env://DM_SAMPLE\nB=systemd://token\nC=env://DM_EMPTY",
+    "values": {
+      "A": "snow 雪",
+      "B": "line\n",
+      "C": ""
+    }
+  },
+  {
+    "input": "A='hello",
+    "error": "InvalidReference"
+  },
+  {
+    "input": "A=systemd://../x",
+    "error": "InvalidReference"
+  },
+  {
+    "input": "A=env://DM_UNSET",
+    "error": "SecretNotFound"
+  },
+  {
+    "input": "A=env://BAD-KEY",
+    "error": "InvalidReference"
+  },
+  {
+    "input": "A=keyring://abc/user",
+    "error": "PermissionDenied"
+  },
+  {
+    "input": "A=ref+vault://test",
+    "error": "PermissionDenied"
+  },
+  {
+    "input": "A=systemd://bytes",
+    "error": "InvalidEncoding"
+  },
+  {
+    "input": "A=op://vault/item/field",
+    "error": "PermissionDenied"
+  },
+  {
+    "input": "A=env://DM_EMPTY\nA=final",
+    "values": {
+      "A": "final"
+    }
+  }
+]

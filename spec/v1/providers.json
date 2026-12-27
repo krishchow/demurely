@@ -1,0 +1,32 @@
+{
+  "env": [
+    "[A-Za-z_][A-Za-z0-9_]*",
+    "env://TOKEN",
+    "Process variable"
+  ],
+  "file": [
+    "/[^\\r\\n]+",
+    "file:///run/secrets/token",
+    "Absolute path within configured roots"
+  ],
+  "systemd": [
+    "[A-Za-z0-9_][A-Za-z0-9_.-]{0,254}",
+    "systemd://token",
+    "Delivered service credential"
+  ],
+  "keyring": [
+    "[^/\\r\\n]+/[^/\\r\\n]+",
+    "keyring://service/account",
+    "Native store, opt in"
+  ],
+  "op": [
+    "[^/\\r\\n]+/[^/\\r\\n]+/([^/\\r\\n]+/)?[^/\\r\\n]+",
+    "op://vault/item/field",
+    "1Password via vals"
+  ],
+  "ref+": [
+    "[^\\r\\n]+",
+    "ref+awsssm://app/key",
+    "Allowlisted vals backend"
+  ]
+}

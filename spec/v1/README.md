@@ -1,0 +1,36 @@
+# Demurely v1 contract
+
+The JSON files define the reference envelope, provider-specific full-match
+patterns, dotenv lexemes, default schemes and stable error names. The
+[provider table](providers.md) is generated. All SDKs consume the same
+[conformance cases](../../conformance/cases.json).
+
+* Use an exact lowercase scheme and an opaque, nonempty target. No URI
+  decoding or expansion. The ref+ prefix selects an explicitly allowed
+  vals backend. A reference must occupy the entire value. Plain URLs pass
+  through in dotenv unless strict mode is set. Direct resolution rejects
+  unknown schemes. Never embed credentials in references.
+* UTF-8 dotenv supports LF and CRLF, optional export, ASCII identifier keys,
+  empty values and matching single or double quotes across lines. Within
+  quotes, escape the matching quote or backslash with a backslash. A hash
+  at the start or after horizontal space begins an unquoted comment.
+  Fragments within references survive. Last assignment wins. No interpolation.
+* Parse the file once per open. For each declared key, prefer the existing
+  process value, including an empty string, unless override is enabled.
+  Otherwise resolve the configured value once per lookup. Values returned by
+  providers are terminal. Lazy reads only resolve requested keys. Eager loads
+  do not mutate the environment on lookup failure. Synchronize concurrent
+  environment mutations in the caller.
+* Bytes preserve file contents. Text uses strict UTF-8 without stripping
+  whitespace. Environment values cannot contain NUL. Missing and empty differ.
+* Credential names must be single safe components. File references need
+  absolute, trusted roots. Do not use attacker-writable directory trees.
+  Files are reopened on every lookup. No caching or retry on failure.
+* Provider errors are categorized when the backend permits it. Unclassified
+  native and vals failures produce ProviderUnavailable. External operations
+  default to five seconds. Timeout bounds the wait, and native prompts may
+  outlive a call. Filesystem calls and user-provided providers need their
+  own deadlines. Explicitly enabling a keyring allows OS interaction.
+* Python uses exceptions, Node rejects promises, Go returns comparable Code
+  errors. Custom providers receive only the target and must never emit secrets
+  in diagnostics. Go also passes the caller context. Providers are trusted code.
