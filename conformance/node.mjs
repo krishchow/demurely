@@ -58,3 +58,18 @@ test("shared vectors", async (t) => {
       "demo",
     );
 });
+
+test("external providers require opt-in and machine auth", async () => {
+  delete process.env.OP_SERVICE_ACCOUNT_TOKEN;
+  await assert.rejects(
+    d.resolve("op://a/b/c", { allowedSchemes: ["op"], valsBackends: ["op"] }),
+    d.AuthenticationRequired,
+  );
+  await assert.rejects(
+    d.resolve("ref+vault://test", {
+      allowedSchemes: ["ref+"],
+      valsBackends: ["echo"],
+    }),
+    d.PermissionDenied,
+  );
+});

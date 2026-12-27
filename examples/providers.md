@@ -44,7 +44,7 @@ On Windows use file:///C:/path/to/file with a matching local root.
 
 ## Desktop
 
-Install `pip install 'demurely[keyring]'`, `npm install @napi-rs/keyring@^2.1.3`
+After installing Demurely, run `pip install 'keyring>=25,<27'`, `npm install @napi-rs/keyring@^2.1.3`
 or compile Go with `-tags keyring`. Use the native store UI or the Python
 `keyring set myapp token` hidden prompt in the same account and backend.
 Use `keyring://myapp/token`. Choose macOS Keychain, Windows Credential Locker

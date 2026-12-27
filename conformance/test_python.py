@@ -68,3 +68,30 @@ class Tests(unittest.TestCase):
             ),
             "demo",
         )
+
+
+class ProviderFailures(unittest.TestCase):
+    @patch("demurely.subprocess.run")
+    def test_keyring_lock(self, run):
+        run.return_value.returncode = 12
+        with self.assertRaises(d.StoreLocked):
+            d.Resolver(allowed_schemes={"keyring"}).resolve("keyring://service/user")
+
+    @patch("demurely.subprocess.run")
+    def test_deadline(self, run):
+        import subprocess
+
+        run.side_effect = subprocess.TimeoutExpired("fixture", 1)
+        with self.assertRaises(d.ResolutionTimeout):
+            d.Resolver(allowed_schemes={"ref+"}, vals_backends={"echo"}).resolve(
+                "ref+echo://test"
+            )
+
+    @patch.dict(os.environ, OP_SERVICE_ACCOUNT_TOKEN="")
+    @patch("demurely.subprocess.run")
+    def test_op_no_login_fallback(self, run):
+        with self.assertRaises(d.AuthenticationRequired):
+            d.Resolver(allowed_schemes={"op"}, vals_backends={"op"}).resolve(
+                "op://a/b/c"
+            )
+        run.assert_not_called()

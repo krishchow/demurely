@@ -52,3 +52,16 @@ func TestConformance(t *testing.T) {
 		}
 	}
 }
+
+func TestPolicy(t *testing.T) {
+	t.Setenv("OP_SERVICE_ACCOUNT_TOKEN", "")
+	r := Resolver{AllowedSchemes: []string{"op"}, ValsBackends: []string{"op"}}
+	if _, e := r.Resolve(context.Background(), "op://a/b/c"); e != AuthenticationRequired {
+		t.Fatal(e)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	if _, e := Resolve(ctx, "env://PATH"); e != ResolutionTimeout {
+		t.Fatal(e)
+	}
+}
