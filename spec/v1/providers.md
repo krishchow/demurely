@@ -5,4 +5,5 @@
 | `systemd://token` | Delivered service credential |
 | `keyring://service/account` | Native store, opt in |
 | `op://vault/item/field` | 1Password via vals |
+| `vault://secret/app#token` | Vault or OpenBao KV v2 field, opt in |
 | `ref+awsssm://app/key` | Allowlisted vals backend |

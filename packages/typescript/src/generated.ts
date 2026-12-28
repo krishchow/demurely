@@ -18,6 +18,7 @@ export const spec = {
     "systemd": "[A-Za-z0-9_][A-Za-z0-9_.-]{0,254}",
     "keyring": "[^/\\r\\n]+/[^/\\r\\n]+",
     "op": "[^/\\r\\n]+/[^/\\r\\n]+/([^/\\r\\n]+/)?[^/\\r\\n]+",
+    "vault": "[A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)+#[A-Za-z0-9_.-]+",
     "ref+": "[^\\r\\n]+"
   }
 } as const

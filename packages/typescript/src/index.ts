@@ -1,6 +1,7 @@
 import { readFile, realpath, lstat, stat } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import { isAbsolute, relative, join, sep } from "node:path";
+import { readVault } from "./vault.js";
 import * as E from "./generated.js";
 import { spec } from "./generated.js";
 export * from "./generated.js";
@@ -131,6 +132,8 @@ export class Resolver {
           throw new E.PermissionDenied();
         return await read(path, [dir]);
       }
+      if (key === "vault")
+        return await readVault(target, (ref) => this.resolve(ref), timeout);
       if (key === "keyring") {
         const { AsyncEntry } = await import("@napi-rs/keyring");
         const [service, user] = target.split("/");

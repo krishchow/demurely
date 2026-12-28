@@ -50,6 +50,18 @@
     "error": "PermissionDenied"
   },
   {
+    "input": "A=vault://secret/app#token",
+    "error": "PermissionDenied"
+  },
+  {
+    "input": "A=vault://secret/app",
+    "error": "InvalidReference"
+  },
+  {
+    "input": "A=vault://secret/../app#token",
+    "error": "InvalidReference"
+  },
+  {
     "input": "A=env://DM_EMPTY\nA=final",
     "values": {
       "A": "final"
