@@ -7,7 +7,7 @@ check-generated:
 test:
 	PYTHONPATH=packages/python python3 -m unittest discover -s conformance -v
 	cd $(TS) && npm run build
-	node --test conformance/node.mjs
+	node --test conformance/node.mjs conformance/vault.mjs
 	go test ./...
 	go test -tags keyring ./...
 build: check-generated

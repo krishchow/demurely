@@ -26,5 +26,6 @@ var patterns = map[string]*regexp.Regexp{
 	"systemd": regexp.MustCompile("^[A-Za-z0-9_][A-Za-z0-9_.-]{0,254}$"),
 	"keyring": regexp.MustCompile("^[^/\\r\\n]+/[^/\\r\\n]+$"),
 	"op":      regexp.MustCompile("^[^/\\r\\n]+/[^/\\r\\n]+/([^/\\r\\n]+/)?[^/\\r\\n]+$"),
+	"vault":   regexp.MustCompile("^[A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)+#[A-Za-z0-9_.-]+$"),
 	"ref+":    regexp.MustCompile("^[^\\r\\n]+$"),
 }

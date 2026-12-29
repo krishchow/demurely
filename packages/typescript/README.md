@@ -79,6 +79,7 @@ as sensitive.
 | `systemd://cloudflare` | Default, delivered via `CREDENTIALS_DIRECTORY` |
 | `file:///run/secrets/api` | Set allowed file roots |
 | `keyring://service/account` | Explicitly allow keyring and install its adapter |
+| `vault://secret/app#token` | Allow vault, set `VAULT_ADDR` and a token or AppRole |
 | `op://vault/item/field` | Allow op and the op vals backend, supply service account auth |
 | `ref+awsssm://app/key` | Allow ref+ and the awsssm vals backend |
 

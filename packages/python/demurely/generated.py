@@ -6,7 +6,7 @@ class ResolutionError(Exception):
     def __init__(self):
         super().__init__(self.code)
 
-Scheme = Literal['env', 'file', 'systemd', 'keyring', 'op', 'ref+']
+Scheme = Literal['env', 'file', 'systemd', 'keyring', 'op', 'vault', 'ref+']
 SPEC = {
   "scheme": "^([a-zA-Z][a-zA-Z0-9+.\\-]*)://",
   "assignment": "^[ \\t]*(export[ \\t]+)?([A-Za-z_][A-Za-z0-9_]*)[ \\t]*=[ \\t]*",
@@ -22,6 +22,7 @@ SPEC = {
     "systemd": "[A-Za-z0-9_][A-Za-z0-9_.-]{0,254}",
     "keyring": "[^/\\r\\n]+/[^/\\r\\n]+",
     "op": "[^/\\r\\n]+/[^/\\r\\n]+/([^/\\r\\n]+/)?[^/\\r\\n]+",
+    "vault": "[A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)+#[A-Za-z0-9_.-]+",
     "ref+": "[^\\r\\n]+"
   }
 }

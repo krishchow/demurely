@@ -87,6 +87,10 @@ class Resolver:
                 return _read(
                     Path(target[1:] if sys.platform == "win32" else target), self.roots
                 )
+            if key == "vault":
+                from . import vault
+
+                return vault.read(target, self.resolve, self.timeout)
             if key == "keyring":
                 cmd = [sys.executable, "-m", "demurely.keychain", target]
             else:

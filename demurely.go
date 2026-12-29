@@ -152,6 +152,12 @@ func (r Resolver) ResolveBytes(ctx context.Context, ref string) ([]byte, error) 
 		return read(filepath.FromSlash(target), r.FileRoots)
 	case "keyring":
 		return native(ctx, target)
+	case "vault":
+		b, e := r.vault(ctx, target)
+		if ctx.Err() != nil {
+			return nil, ResolutionTimeout
+		}
+		return b, e
 	}
 	if key == "op" {
 		ref = "ref+" + ref

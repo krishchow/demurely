@@ -52,6 +52,38 @@ or an unlocked Linux Secret Service session. Test access from the actual
 runtime. OS access controls and item identity can vary by adapter. There
 is no unattended guarantee. Do not use a plaintext fallback.
 
+## Vault and OpenBao
+
+`vault://secret/app#token` reads the `token` field of `app` in the KV v2 engine
+mounted at `secret`. It needs no extra program. Allow the `vault` scheme, or
+pass `--vault` to the CLI. Give each machine its own AppRole with a policy for
+just the paths it reads. In a root shell:
+
+```sh
+bao policy write example - <<'POLICY'
+path "secret/data/app" { capabilities = ["read"] }
+POLICY
+bao auth enable approle
+bao write auth/approle/role/example token_policies=example token_ttl=1m token_max_ttl=1m
+bao read -field=role_id auth/approle/role/example/role-id
+bao write -f -field=secret_id auth/approle/role/example/secret-id |
+  systemd-creds encrypt --name=vault - /etc/credstore.encrypted/example-vault
+```
+
+```ini
+[Service]
+Environment=VAULT_ADDR=https://vault.example.com
+Environment=VAULT_ROLE_ID=the-role-id
+Environment=VAULT_SECRET_ID=systemd://vault
+LoadCredentialEncrypted=vault:/etc/credstore.encrypted/example-vault
+```
+
+`VAULT_TOKEN` is used instead when set. These settings come from the process
+environment, not from the dotenv file being loaded. Only the mount's first path
+segment is supported, and KV v1 is not. Use https unless the network itself is
+encrypted. For a private CA set SSL_CERT_FILE for Python and Go, or
+NODE_EXTRA_CA_CERTS for Node.
+
 ## vals
 
 Install vals 0.54.0 separately and verify its checksum. Grant only the
@@ -80,8 +112,9 @@ For the CLI pass --keyring or repeat --vals BACKEND before the subcommand.
 * AWS: provision SecureString or Secrets Manager values using the console.
   Use an IAM role or a previously authenticated profile. Examples include
   ref+awsssm://app/token and ref+awssecrets://app/config#/token.
-* Vault: authenticate the process with a scoped identity for the KV path.
-  Use ref+vault://secret/data/app#/token. The fragment follows vals syntax.
+* Vault through vals, for engines other than KV v2: authenticate the process
+  with a scoped identity. Use ref+vault://secret/data/app#/token. The fragment
+  follows vals syntax.
 
 Check the effective identity, credential delivery, backend policy and store
 unlock state when lookups fail. Vals receives the locator as an argument and

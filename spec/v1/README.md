@@ -31,6 +31,15 @@ patterns, dotenv lexemes, default schemes and stable error names. The
   default to five seconds. Timeout bounds the wait, and native prompts may
   outlive a call. Filesystem calls and user-provided providers need their
   own deadlines. Explicitly enabling a keyring allows OS interaction.
+* Vault references name a KV v2 mount, a path and one string field, read at
+  its latest version. The mount is the first path segment. VAULT_ADDR is an
+  http or https origin. VAULT_TOKEN, or else VAULT_ROLE_ID and VAULT_SECRET_ID
+  for an AppRole login, come from the process environment. Those three may be
+  env, file or systemd references, subject to the same policy, and lose
+  trailing newlines. Every lookup logs in again. Redirects and proxies are not
+  used. A rejected login is AuthenticationRequired, a refused read is
+  PermissionDenied and a sealed server is StoreLocked. All SDKs share the
+  [Vault cases](../../conformance/vault.json).
 * Python uses exceptions, Node rejects promises, Go returns comparable Code
   errors. Custom providers receive only the target and must never emit secrets
   in diagnostics. Go also passes the caller context. Providers are trusted code.
