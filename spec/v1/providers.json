@@ -22,7 +22,12 @@
   "op": [
     "[^/\\r\\n]+/[^/\\r\\n]+/([^/\\r\\n]+/)?[^/\\r\\n]+",
     "op://vault/item/field",
-    "1Password via vals"
+    "1Password via vals and a service account"
+  ],
+  "op-cli": [
+    "[^/\\r\\n]+/[^/\\r\\n]+/([^/\\r\\n]+/)?[^/\\r\\n]+",
+    "op-cli://vault/item/field",
+    "1Password via its signed-in CLI, opt in"
   ],
   "vault": [
     "[A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)+#[A-Za-z0-9_.-]+",

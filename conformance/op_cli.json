@@ -1,0 +1,18 @@
+[
+  {"name": "field", "stdout": "snow 雪", "value": "snow 雪"},
+  {"name": "section and spaces", "ref": "op-cli://My Vault/an item/section/api key", "read": "op://My Vault/an item/section/api key", "stdout": "x", "value": "x"},
+  {"name": "line breaks are kept", "stdout": "a\nb\n", "value": "a\nb\n"},
+  {"name": "not text", "stdout": "\\377", "error": "InvalidEncoding"},
+  {"name": "signed out", "stderr": "[ERROR] could not read secret 'op://vault/item/field': error initializing client: account is not signed in", "error": "AuthenticationRequired"},
+  {"name": "no accounts", "stderr": "No accounts configured for use with 1Password CLI.", "error": "AuthenticationRequired"},
+  {"name": "other account", "stderr": "error initializing client: found no accounts for filter \"SENSITIVE\"", "error": "AuthenticationRequired"},
+  {"name": "declined", "stderr": "error initializing client: authorization prompt dismissed, please try again", "error": "AuthenticationRequired"},
+  {"name": "broken service account token", "stderr": "error initializing client: Validation: (failed to session.DecodeSACredentials)", "error": "AuthenticationRequired"},
+  {"name": "no such vault", "stderr": "could not get item vault/item: \"vault\" isn't a vault in this account. Specify the vault with its ID or name.", "error": "SecretNotFound"},
+  {"name": "no such item", "stderr": "\"item\" isn't an item in the \"vault\" vault.", "error": "SecretNotFound"},
+  {"name": "no such field", "stderr": "\"field\" isn't a field in the \"item\" item", "error": "SecretNotFound"},
+  {"name": "refused", "stderr": "(403) Forbidden", "error": "PermissionDenied"},
+  {"name": "the reference is not the reason", "ref": "op-cli://vault/forbidden/field", "read": "op://vault/forbidden/field", "stderr": "could not read secret 'op://vault/forbidden/field': SENSITIVE", "error": "ProviderUnavailable"},
+  {"name": "too slow", "sleep": "5", "timeout": 0.3, "error": "ResolutionTimeout"},
+  {"name": "not installed", "missing": true, "error": "DependencyMissing"}
+]

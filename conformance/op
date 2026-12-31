@@ -1,0 +1,6 @@
+#!/bin/sh
+# Stands in for the 1Password CLI in the op-cli tests.
+printf '%s\n' "$@" > "$FAKE_OP_ARGS"
+if [ -n "$FAKE_OP_SLEEP" ]; then exec /bin/sleep "$FAKE_OP_SLEEP"; fi
+if [ -n "$FAKE_OP_STDERR" ]; then printf '%s\n' "$FAKE_OP_STDERR" >&2; exit 1; fi
+case $FAKE_OP_STDOUT in '\377') printf '\377' ;; *) printf '%s' "$FAKE_OP_STDOUT" ;; esac

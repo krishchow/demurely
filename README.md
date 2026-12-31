@@ -81,6 +81,7 @@ as sensitive.
 | `keyring://service/account` | Explicitly allow keyring and install its adapter |
 | `vault://secret/app#token` | Allow vault, set `VAULT_ADDR` and a token or AppRole |
 | `op://vault/item/field` | Allow op and the op vals backend, supply service account auth |
+| `op-cli://vault/item/field` | Allow op-cli, sign in to the 1Password CLI. Can ask for Touch ID |
 | `ref+awsssm://app/key` | Allow ref+ and the awsssm vals backend |
 
 Use the [provider guide](https://github.com/krishchow/demurely/blob/main/examples/providers.md)

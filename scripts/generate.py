@@ -73,6 +73,11 @@ go += "var defaults=[]string{" + ",".join(map(json.dumps, spec["defaults"])) + "
 go += f"const defaultTimeout={spec['timeout']}\n"
 for field in ("scheme", "assignment"):
     go += f"var {field}=regexp.MustCompile({json.dumps(spec[field])})\n"
+go += f"const opTimeout={spec['op_cli']['timeout']}\n"
+go += "var opErrors=[]struct{match *regexp.Regexp;code Code}{\n"
+for pattern, name in spec["op_cli"]["errors"]:
+    go += f"{{regexp.MustCompile({json.dumps(pattern)}),{name}}},\n"
+go += "}\n"
 go += "var patterns=map[string]*regexp.Regexp{\n"
 for name, pattern in spec["patterns"].items():
     go += f'"{name}":regexp.MustCompile({json.dumps("^" + pattern + "$")}),\n'
