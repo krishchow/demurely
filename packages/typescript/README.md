@@ -13,12 +13,12 @@ Set `SERVICE_TOKEN` in the parent process. On a systemd service, change just
 the second line to `API_TOKEN=systemd://cloudflare`. Your app still reads
 `API_TOKEN`. Demurely never writes the resolved value to disk.
 
-Use the [verified GitHub release](https://github.com/krishchow/demurely/releases/tag/v0.2.0) for Python and Node until registry publication is confirmed.
+Use the [verified GitHub release](https://github.com/krishchow/demurely/releases/tag/v0.3.0) for Python and Node until registry publication is confirmed.
 
 ### Python 3.10+
 
 ```sh
-pip install https://github.com/krishchow/demurely/releases/download/v0.2.0/demurely-0.2.0-py3-none-any.whl
+pip install https://github.com/krishchow/demurely/releases/download/v0.3.0/demurely-0.3.0-py3-none-any.whl
 ```
 
 ```python
@@ -32,7 +32,7 @@ token = demurely.dotenv(".env").get("API_TOKEN")  # lazy
 ### TypeScript · Node 22+ ESM
 
 ```sh
-npm install https://github.com/krishchow/demurely/releases/download/v0.2.0/demurely-0.2.0.tgz
+npm install https://github.com/krishchow/demurely/releases/download/v0.3.0/demurely-0.3.0.tgz
 ```
 
 ```ts
@@ -46,7 +46,7 @@ const token = await (await demurely.dotenv(".env")).get("API_TOKEN");
 ### Go 1.23+
 
 ```sh
-go get github.com/krishchow/demurely@v0.2.0
+go get github.com/krishchow/demurely@v0.3.0
 ```
 
 ```go
