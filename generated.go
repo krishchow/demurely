@@ -27,7 +27,7 @@ var opErrors = []struct {
 	match *regexp.Regexp
 	code  Code
 }{
-	{regexp.MustCompile("isn't an? (vault|item|field)"), SecretNotFound},
+	{regexp.MustCompile("isn't an? (vault|item|field)|does not have a field"), SecretNotFound},
 	{regexp.MustCompile("not (currently )?signed in|no accounts? configured|found no accounts|session expired|service account token|sacredentials|authorization (prompt dismissed|denied|timeout)"), AuthenticationRequired},
 	{regexp.MustCompile("forbidden"), PermissionDenied},
 }

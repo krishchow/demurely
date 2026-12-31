@@ -16,7 +16,7 @@ export const spec = {
     "timeout": 60,
     "errors": [
       [
-        "isn't an? (vault|item|field)",
+        "isn't an? (vault|item|field)|does not have a field",
         "SecretNotFound"
       ],
       [

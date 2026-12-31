@@ -98,7 +98,10 @@ OP_ACCOUNT=team.1password.com demurely --op-cli run -- ./my-app
 Set OP_ACCOUNT when several accounts are signed in. In code allow the `op-cli`
 scheme. The wait is 60 seconds unless you set a timeout. For unattended jobs use
 `op://` with a service account, below, or give `op` a service account token.
-Each reference is one `op` call, and nothing is cached.
+`demurely run` reads each
+value once, when the command starts. The command then keeps it until it is
+restarted, so a long-running service asks once per start. Demurely itself stores
+nothing, so run it again after changing a secret.
 
 ## vals
 
