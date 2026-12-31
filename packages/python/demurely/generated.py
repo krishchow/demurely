@@ -6,7 +6,7 @@ class ResolutionError(Exception):
     def __init__(self):
         super().__init__(self.code)
 
-Scheme = Literal['env', 'file', 'systemd', 'keyring', 'op', 'vault', 'ref+']
+Scheme = Literal['env', 'file', 'systemd', 'keyring', 'op', 'op-cli', 'vault', 'ref+']
 SPEC = {
   "scheme": "^([a-zA-Z][a-zA-Z0-9+.\\-]*)://",
   "assignment": "^[ \\t]*(export[ \\t]+)?([A-Za-z_][A-Za-z0-9_]*)[ \\t]*=[ \\t]*",
@@ -16,12 +16,30 @@ SPEC = {
     "file"
   ],
   "timeout": 5,
+  "op_cli": {
+    "timeout": 60,
+    "errors": [
+      [
+        "isn't an? (vault|item|field)|does not have a field",
+        "SecretNotFound"
+      ],
+      [
+        "not (currently )?signed in|no accounts? configured|found no accounts|session expired|service account token|sacredentials|authorization (prompt dismissed|denied|timeout)",
+        "AuthenticationRequired"
+      ],
+      [
+        "forbidden",
+        "PermissionDenied"
+      ]
+    ]
+  },
   "patterns": {
     "env": "[A-Za-z_][A-Za-z0-9_]*",
     "file": "/[^\\r\\n]+",
     "systemd": "[A-Za-z0-9_][A-Za-z0-9_.-]{0,254}",
     "keyring": "[^/\\r\\n]+/[^/\\r\\n]+",
     "op": "[^/\\r\\n]+/[^/\\r\\n]+/([^/\\r\\n]+/)?[^/\\r\\n]+",
+    "op-cli": "[^/\\r\\n]+/[^/\\r\\n]+/([^/\\r\\n]+/)?[^/\\r\\n]+",
     "vault": "[A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)+#[A-Za-z0-9_.-]+",
     "ref+": "[^\\r\\n]+"
   }

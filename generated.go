@@ -20,12 +20,24 @@ const defaultTimeout = 5
 
 var scheme = regexp.MustCompile("^([a-zA-Z][a-zA-Z0-9+.\\-]*)://")
 var assignment = regexp.MustCompile("^[ \\t]*(export[ \\t]+)?([A-Za-z_][A-Za-z0-9_]*)[ \\t]*=[ \\t]*")
+
+const opTimeout = 60
+
+var opErrors = []struct {
+	match *regexp.Regexp
+	code  Code
+}{
+	{regexp.MustCompile("isn't an? (vault|item|field)|does not have a field"), SecretNotFound},
+	{regexp.MustCompile("not (currently )?signed in|no accounts? configured|found no accounts|session expired|service account token|sacredentials|authorization (prompt dismissed|denied|timeout)"), AuthenticationRequired},
+	{regexp.MustCompile("forbidden"), PermissionDenied},
+}
 var patterns = map[string]*regexp.Regexp{
 	"env":     regexp.MustCompile("^[A-Za-z_][A-Za-z0-9_]*$"),
 	"file":    regexp.MustCompile("^/[^\\r\\n]+$"),
 	"systemd": regexp.MustCompile("^[A-Za-z0-9_][A-Za-z0-9_.-]{0,254}$"),
 	"keyring": regexp.MustCompile("^[^/\\r\\n]+/[^/\\r\\n]+$"),
 	"op":      regexp.MustCompile("^[^/\\r\\n]+/[^/\\r\\n]+/([^/\\r\\n]+/)?[^/\\r\\n]+$"),
+	"op-cli":  regexp.MustCompile("^[^/\\r\\n]+/[^/\\r\\n]+/([^/\\r\\n]+/)?[^/\\r\\n]+$"),
 	"vault":   regexp.MustCompile("^[A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)+#[A-Za-z0-9_.-]+$"),
 	"ref+":    regexp.MustCompile("^[^\\r\\n]+$"),
 }

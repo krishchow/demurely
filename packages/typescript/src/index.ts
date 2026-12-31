@@ -1,6 +1,7 @@
 import { readFile, realpath, lstat, stat } from "node:fs/promises";
 import { execFile } from "node:child_process";
 import { isAbsolute, relative, join, sep } from "node:path";
+import { readOpCli } from "./op-cli.js";
 import { readVault } from "./vault.js";
 import * as E from "./generated.js";
 import { spec } from "./generated.js";
@@ -134,6 +135,11 @@ export class Resolver {
       }
       if (key === "vault")
         return await readVault(target, (ref) => this.resolve(ref), timeout);
+      if (key === "op-cli")
+        return await readOpCli(
+          target,
+          this.options.timeout === undefined ? undefined : timeout,
+        );
       if (key === "keyring") {
         const { AsyncEntry } = await import("@napi-rs/keyring");
         const [service, user] = target.split("/");

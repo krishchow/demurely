@@ -8,6 +8,7 @@ def main():
     p.add_argument("--root", action="append", default=[])
     p.add_argument("--keyring", action="store_true")
     p.add_argument("--vault", action="store_true")
+    p.add_argument("--op-cli", action="store_true")
     p.add_argument("--vals", action="append", default=[])
     commands = p.add_subparsers(dest="action", required=True)
     commands.add_parser("resolve").add_argument("ref")
@@ -19,6 +20,8 @@ def main():
         allowed.add("keyring")
     if args.vault:
         allowed.add("vault")
+    if args.op_cli:
+        allowed.add("op-cli")
     if args.vals:
         allowed.update(["op", "ref+"])
     r = Resolver(file_roots=args.root, allowed_schemes=allowed, vals_backends=args.vals)

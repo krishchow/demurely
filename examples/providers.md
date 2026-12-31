@@ -84,6 +84,25 @@ segment is supported, and KV v1 is not. Use https unless the network itself is
 encrypted. For a private CA set SSL_CERT_FILE for Python and Go, or
 NODE_EXTRA_CA_CERTS for Node.
 
+## 1Password CLI
+
+`op-cli://Vault/Item/field` runs `op read` with your own sign-in. Use it on a
+machine with a person at it: with the desktop app integration on, 1Password can
+ask for Touch ID or a password. It needs no service account and no vals.
+
+```sh
+API_TOKEN=op-cli://Team/api/token     # in .env
+OP_ACCOUNT=team.1password.com demurely --op-cli run -- ./my-app
+```
+
+Set OP_ACCOUNT when several accounts are signed in. In code allow the `op-cli`
+scheme. The wait is 60 seconds unless you set a timeout. For unattended jobs use
+`op://` with a service account, below, or give `op` a service account token.
+`demurely run` reads each
+value once, when the command starts. The command then keeps it until it is
+restarted, so a long-running service asks once per start. Demurely itself stores
+nothing, so run it again after changing a secret.
+
 ## vals
 
 Install vals 0.54.0 separately and verify its checksum. Grant only the

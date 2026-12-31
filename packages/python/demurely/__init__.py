@@ -40,7 +40,7 @@ class Resolver:
         allowed_schemes=None,
         file_roots=(),
         vals_backends=(),
-        timeout=SPEC["timeout"],
+        timeout=None,
         providers=None,
         strict=False,
     ):
@@ -49,7 +49,8 @@ class Resolver:
         )
         self.roots = tuple(file_roots)
         self.backends = set(vals_backends)
-        self.timeout = timeout
+        self.timeout = SPEC["timeout"] if timeout is None else timeout
+        self.op_timeout = timeout
         self.providers = providers or {}
         self.strict = strict
 
@@ -91,6 +92,10 @@ class Resolver:
                 from . import vault
 
                 return vault.read(target, self.resolve, self.timeout)
+            if key == "op-cli":
+                from . import op_cli
+
+                return op_cli.read(target, self.op_timeout)
             if key == "keyring":
                 cmd = [sys.executable, "-m", "demurely.keychain", target]
             else:

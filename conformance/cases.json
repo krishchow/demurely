@@ -66,5 +66,7 @@
     "values": {
       "A": "final"
     }
-  }
+  },
+  {"input": "A=op-cli://vault/item/field", "error": "PermissionDenied"},
+  {"input": "A=op-cli://vault/item", "error": "InvalidReference"}
 ]

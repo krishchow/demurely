@@ -112,6 +112,9 @@ func (r Resolver) ResolveBytes(ctx context.Context, ref string) ([]byte, error) 
 	timeout := r.Timeout
 	if timeout <= 0 {
 		timeout = defaultTimeout * time.Second
+		if key == "op-cli" {
+			timeout = opTimeout * time.Second
+		}
 	}
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
@@ -152,6 +155,8 @@ func (r Resolver) ResolveBytes(ctx context.Context, ref string) ([]byte, error) 
 		return read(filepath.FromSlash(target), r.FileRoots)
 	case "keyring":
 		return native(ctx, target)
+	case "op-cli":
+		return opCLI(ctx, target)
 	case "vault":
 		b, e := r.vault(ctx, target)
 		if ctx.Err() != nil {
