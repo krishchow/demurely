@@ -41,16 +41,24 @@ vault://<mount>/<platform>-<project>-<purpose>#credential      Vault or OpenBao,
 - `credential` is the field of 1Password's API Credential item type.
 
 1. Tell the user the full reference, and the scope and limit to give the key.
-2. Give them one line to run in their own terminal. It asks for the value
-   without showing it, refuses to change an existing secret and reads it back:
+2. Give them one line to paste, complete, with the reference and any
+   `--account <address>` filled in. In Claude Code, `!` runs it in the session:
 
-   ```sh
-   python3 {{skill_dir}}/scripts/add_secret.py <reference>
+   ```
+   ! pbpaste | python3 {{skill_dir}}/scripts/add_secret.py <reference> && pbcopy </dev/null
    ```
 
-   Add `--account <address>` when several 1Password accounts are signed in. With
-   the key on the clipboard, `pbpaste | python3 ...` works too. Only the user
-   runs this. Never put a value in a command, and never ask for one.
+   Say the order, because copying the line replaces the key on the clipboard:
+   paste the line, copy the key, then press Enter. It empties the clipboard once
+   the key is saved. On Linux use `wl-paste` and `wl-copy --clear`, or `xclip`.
+
+   Where there is no `!`, they run `python3 ... <reference>` in their own
+   terminal, and it asks for the value without showing it. `!` cannot do that:
+   nobody can type into it. Either way it never prints the value, refuses to
+   change an existing secret and reads the new one back.
+
+   Only the user runs this. Never run it yourself, put a value in a command or
+   ask for one.
 3. Put only the reference in the env file or the command, for example
    `API_KEY=op-cli://Private/openrouter-my-app-eval/credential`.
 4. Run the program with `demurely --op-cli run -- <command>`. 1Password may ask

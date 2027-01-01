@@ -109,6 +109,7 @@ class AddSecret(unittest.TestCase):
         for ref in ["op-cli://Private/a", "op-cli://Private/--x/f", "vault://secret/../x#f", "vault://secret/a", "env://A", "plain"]:
             self.assertEqual(self.add(ref, VAULT_ADDR="http://127.0.0.1:1", VAULT_TOKEN="x").returncode, 1, ref)
         self.assertIn("No value", self.add("op-cli://Private/a/credential", value="\n").stderr)
+        self.assertIn("not the key", self.add("op-cli://Private/a/credential", value="! pbpaste | python3 x/add_secret.py op-cli://Private/a/credential").stderr)
         self.assertFalse((self.home / "items").exists())
 
 

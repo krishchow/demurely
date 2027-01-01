@@ -164,6 +164,9 @@ def main():
     value = value.rstrip("\r\n")
     if not value.strip():
         raise Problem("No value was given. Nothing was saved.")
+    # Copying the command to run it replaces the key on the clipboard.
+    if "add_secret.py" in value or args.reference in value:
+        raise Problem("That is this command, not the key. Paste the command first, then copy the key, then press Enter. Nothing was saved.")
     store.save(value)
     try:
         same = store.read() == value
