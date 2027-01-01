@@ -23,12 +23,13 @@ When a task needs a key that the user has to create, work out where it goes and
 tell them. Do not ask them to paste it in chat.
 
 ```
-op-cli://<vault>/<platform>-<project>-<purpose>/credential
+op-cli://<vault>/<platform>-<project>-<purpose>/credential     1Password
+vault://<mount>/<platform>-<project>-<purpose>#credential      Vault or OpenBao, KV v2
 ```
 
 - Lowercase each part and turn every run of other characters into one hyphen.
   `OpenRouter` for the evals of `my-app` is `openrouter-my-app-eval`.
-- The vault is the user's personal one. Its name depends on the plan: Private,
+- In 1Password the vault is the user's personal one. Its name depends on the plan: Private,
   Personal or Employee. Ask if you do not know it. Use a shared vault only when
   other people or machines need the key.
 - `op account list` shows the accounts. With more than one, the reference does
@@ -39,13 +40,40 @@ op-cli://<vault>/<platform>-<project>-<purpose>/credential
   that does the job, so that it can be revoked alone.
 - `credential` is the field of 1Password's API Credential item type.
 
-1. Tell the user the full reference, the item type, and the scope and limit to
-   give the key. They create the item in the 1Password app.
-2. Put only the reference in the env file or the command, for example
+1. Tell the user the full reference, and the scope and limit to give the key.
+2. Give them one line to run in their own terminal. It asks for the value
+   without showing it, refuses to change an existing secret and reads it back:
+
+   ```sh
+   python3 {{skill_dir}}/scripts/add_secret.py <reference>
+   ```
+
+   Add `--account <address>` when several 1Password accounts are signed in. With
+   the key on the clipboard, `pbpaste | python3 ...` works too. Only the user
+   runs this. Never put a value in a command, and never ask for one.
+3. Put only the reference in the env file or the command, for example
    `API_KEY=op-cli://Private/openrouter-my-app-eval/credential`.
-3. Run the program with `demurely --op-cli run -- <command>`. 1Password may ask
+4. Run the program with `demurely --op-cli run -- <command>`. 1Password may ask
    the user to approve it, so say that first.
 
 If the name is taken, stop and ask. Never overwrite an item, and never reuse a
 key that was made for something else. Names are not secret: keep them readable
 and do not hash them, so that the user can tell which key to revoke.
+
+### In the browser
+
+When the user can sign in to Vault or OpenBao on the web but has no token in the
+terminal, and you have a browser tool that uses their signed-in Chrome, such as
+localbrowser:
+
+1. Get the address with `add_secret.py --page <reference>`. It needs only
+   `VAULT_ADDR`. The form opens with the path filled in.
+2. Open it there and bring the window to the front (`session_show`). Tell the
+   user to enter the field name from the reference, usually `credential`, paste
+   the value and press Save.
+3. From then on do not read that page: no snapshot, screenshot or console. The
+   value is in a plain text box and would reach you. End the session and wait
+   for the user to say that it is saved.
+
+The page where a platform shows a new key once is the same: open it, let the
+user create and copy the key, and do not read it.
