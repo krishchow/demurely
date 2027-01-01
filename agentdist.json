@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/agentdist/schema/agentdist.schema.json",
+  "engine": "v1",
+  "name": "demurely",
+  "version": "0.3.0",
+  "description": "Keep API keys and tokens out of files and chat with secret references.",
+  "skills": "./skills"
+}

@@ -89,6 +89,13 @@ for provisioning, native keyrings, Vault, AWS, 1Password and containers.
 See [CLI integration](https://github.com/krishchow/demurely/blob/main/examples/cli.md)
 and the [agent skill](https://github.com/krishchow/demurely/blob/main/skills/demurely/SKILL.md).
 
+Install the skill into Claude Code, Codex, Cursor and others from a checkout with
+[agentdist](https://github.com/krishchow/agentdist):
+
+```sh
+npx -y agentdist@0.2.0 install --package . --user
+```
+
 Use trusted configuration only. Existing process variables win unless you
 request override. A map contains only declared keys. Loading resolves every
 required value before changing the environment. Use lazy reads for fresh
