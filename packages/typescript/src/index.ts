@@ -90,7 +90,10 @@ function vals(ref: string, timeout: number): Promise<Uint8Array> {
 export class Resolver {
   private allowed: Set<string>;
   private backends: Set<string>;
-  constructor(private options: Options = {}) {
+  constructor(
+    private options: Options = {},
+    private opAccount?: string,
+  ) {
     this.allowed = new Set(options.allowedSchemes ?? spec.defaults);
     this.backends = new Set(options.valsBackends);
   }
@@ -139,6 +142,7 @@ export class Resolver {
         return await readOpCli(
           target,
           this.options.timeout === undefined ? undefined : timeout,
+          this.opAccount,
         );
       if (key === "keyring") {
         const { AsyncEntry } = await import("@napi-rs/keyring");
@@ -183,8 +187,14 @@ export class Resolver {
           Object.hasOwn(spec.patterns, id) ||
           id.startsWith("ref+") ||
           Object.hasOwn(this.options.providers ?? {}, id))
-      )
-        value = await this.resolve(value);
+      ) {
+        const account =
+          this.options.override || !Object.hasOwn(process.env, "OP_ACCOUNT")
+            ? entries.get("OP_ACCOUNT")
+            : undefined;
+        const resolver = account ? new Resolver(this.options, account) : this;
+        value = await resolver.resolve(value);
+      }
       if (value.includes("\0")) throw new E.InvalidEncoding();
       return value;
     };

@@ -2,7 +2,7 @@
 export class ResolutionError extends Error {
   constructor(readonly code: ErrorCode) { super(code); this.name = code }
 }
-export type ErrorCode = 'InvalidReference' | 'UnsupportedProvider' | 'DependencyMissing' | 'SecretNotFound' | 'AuthenticationRequired' | 'PermissionDenied' | 'StoreLocked' | 'ProviderUnavailable' | 'ResolutionTimeout' | 'InvalidEncoding'
+export type ErrorCode = 'InvalidReference' | 'UnsupportedProvider' | 'DependencyMissing' | 'SecretNotFound' | 'AuthenticationRequired' | 'AccountRequired' | 'PermissionDenied' | 'StoreLocked' | 'ProviderUnavailable' | 'ResolutionTimeout' | 'InvalidEncoding'
 export const spec = {
   "scheme": "^([a-zA-Z][a-zA-Z0-9+.\\-]*)://",
   "assignment": "^[ \\t]*(export[ \\t]+)?([A-Za-z_][A-Za-z0-9_]*)[ \\t]*=[ \\t]*",
@@ -26,6 +26,10 @@ export const spec = {
       [
         "forbidden",
         "PermissionDenied"
+      ],
+      [
+        "multiple accounts found",
+        "AccountRequired"
       ]
     ]
   },
@@ -46,6 +50,7 @@ export class UnsupportedProvider extends ResolutionError { constructor() { super
 export class DependencyMissing extends ResolutionError { constructor() { super("DependencyMissing") } }
 export class SecretNotFound extends ResolutionError { constructor() { super("SecretNotFound") } }
 export class AuthenticationRequired extends ResolutionError { constructor() { super("AuthenticationRequired") } }
+export class AccountRequired extends ResolutionError { constructor() { super("AccountRequired") } }
 export class PermissionDenied extends ResolutionError { constructor() { super("PermissionDenied") } }
 export class StoreLocked extends ResolutionError { constructor() { super("StoreLocked") } }
 export class ProviderUnavailable extends ResolutionError { constructor() { super("ProviderUnavailable") } }

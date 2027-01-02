@@ -4,16 +4,20 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"os"
 	"os/exec"
 	"strings"
 	"time"
 )
 
 // opCLI reads one 1Password field with the signed-in op command.
-func opCLI(ctx context.Context, target string) ([]byte, error) {
+func opCLI(ctx context.Context, target, account string) ([]byte, error) {
 	ref := "op://" + target
 	cmd := exec.CommandContext(ctx, "op", "read", "--no-newline", "--cache=false", "--format", "human-readable", ref)
 	cmd.WaitDelay = time.Second
+	if account != "" {
+		cmd.Env = append(os.Environ(), "OP_ACCOUNT="+account)
+	}
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
 	b, e := cmd.Output()

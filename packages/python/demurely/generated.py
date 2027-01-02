@@ -30,6 +30,10 @@ SPEC = {
       [
         "forbidden",
         "PermissionDenied"
+      ],
+      [
+        "multiple accounts found",
+        "AccountRequired"
       ]
     ]
   },
@@ -60,6 +64,9 @@ class SecretNotFound(ResolutionError):
 class AuthenticationRequired(ResolutionError):
     code = "AuthenticationRequired"
 
+class AccountRequired(ResolutionError):
+    code = "AccountRequired"
+
 class PermissionDenied(ResolutionError):
     code = "PermissionDenied"
 
@@ -75,4 +82,4 @@ class ResolutionTimeout(ResolutionError):
 class InvalidEncoding(ResolutionError):
     code = "InvalidEncoding"
 
-__all__ = ['ResolutionError', 'Scheme', 'InvalidReference', 'UnsupportedProvider', 'DependencyMissing', 'SecretNotFound', 'AuthenticationRequired', 'PermissionDenied', 'StoreLocked', 'ProviderUnavailable', 'ResolutionTimeout', 'InvalidEncoding']
+__all__ = ['ResolutionError', 'Scheme', 'InvalidReference', 'UnsupportedProvider', 'DependencyMissing', 'SecretNotFound', 'AuthenticationRequired', 'AccountRequired', 'PermissionDenied', 'StoreLocked', 'ProviderUnavailable', 'ResolutionTimeout', 'InvalidEncoding']

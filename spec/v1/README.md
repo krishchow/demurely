@@ -43,11 +43,15 @@ patterns, dotenv lexemes, default schemes and stable error names. The
 * op-cli references run `op read` with the same target as an op reference, so
   they use whatever sign-in the 1Password CLI has: the desktop app, which may
   ask the user, a session or OP_SERVICE_ACCOUNT_TOKEN. OP_ACCOUNT chooses the
-  account. The CLI's cache is off and its trailing newline is left out. The
+  account. It can be a plain value in the dotenv file that holds the reference,
+  with the usual precedence, and then applies to that file only. With several
+  accounts and no choice the error is AccountRequired.
+  The CLI's cache is off and its trailing newline is left out. The
   wait is 60 seconds unless a timeout is set, because a person may have to
   answer. No terminal input is passed on. Its messages choose the error name and
   are never shown. op and op-cli are separate: neither falls back to the other.
-  All SDKs share the [op-cli cases](../../conformance/op_cli.json).
+  All SDKs share the [op-cli cases](../../conformance/op_cli.json) and
+  [account cases](../../conformance/op_account.json).
 * Python uses exceptions, Node rejects promises, Go returns comparable Code
   errors. Custom providers receive only the target and must never emit secrets
   in diagnostics. Go also passes the caller context. Providers are trusted code.

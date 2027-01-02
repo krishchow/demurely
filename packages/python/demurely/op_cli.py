@@ -1,10 +1,10 @@
 """Read one 1Password field with the signed-in op command."""
 
-import re, subprocess
+import os, re, subprocess
 from . import generated as g
 
 
-def read(target, timeout):
+def read(target, timeout, account=None):
     ref = "op://" + target
     options = g.SPEC["op_cli"]
     try:
@@ -13,6 +13,7 @@ def read(target, timeout):
             + ["--format", "human-readable", ref],
             stdin=subprocess.DEVNULL,
             capture_output=True,
+            env={**os.environ, "OP_ACCOUNT": account} if account else None,
             timeout=options["timeout"] if timeout is None else timeout,
         )
     except FileNotFoundError:

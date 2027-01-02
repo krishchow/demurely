@@ -33,9 +33,10 @@ vault://<mount>/<platform>-<project>-<purpose>#credential      Vault or OpenBao,
   Personal or Employee. Ask if you do not know it. Use a shared vault only when
   other people or machines need the key.
 - `op account list` shows the accounts. With more than one, the reference does
-  not say which is meant: name the account to the user, and set `OP_ACCOUNT` to
-  its address when you run the program. Without it the lookup fails with
-  `ProviderUnavailable`.
+  not say which is meant: name the account to the user, and put
+  `OP_ACCOUNT=<its address>` beside the reference in the env file. Without it the
+  lookup fails with `AccountRequired` and 1Password never asks. Versions up to
+  0.3.0 say `ProviderUnavailable` and need it before the command instead.
 - Make one key for each purpose, with the smallest scope and spending limit
   that does the job, so that it can be revoked alone.
 - `credential` is the field of 1Password's API Credential item type.

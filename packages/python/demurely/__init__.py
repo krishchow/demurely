@@ -1,6 +1,6 @@
 """Read-only secret references for trusted configuration."""
 
-import os, re, subprocess, sys
+import copy, os, re, subprocess, sys
 from pathlib import Path
 from typing import Protocol
 from .generated import *
@@ -51,6 +51,7 @@ class Resolver:
         self.backends = set(vals_backends)
         self.timeout = SPEC["timeout"] if timeout is None else timeout
         self.op_timeout = timeout
+        self.op_account = None
         self.providers = providers or {}
         self.strict = strict
 
@@ -95,7 +96,7 @@ class Resolver:
             if key == "op-cli":
                 from . import op_cli
 
-                return op_cli.read(target, self.op_timeout)
+                return op_cli.read(target, self.op_timeout, self.op_account)
             if key == "keyring":
                 cmd = [sys.executable, "-m", "demurely.keychain", target]
             else:
@@ -212,7 +213,11 @@ class Dotenv:
             or match[1].startswith("ref+")
             or match[1] in self.resolver.providers
         ):
-            value = self.resolver.resolve(value)
+            resolver = self.resolver
+            if self.override or "OP_ACCOUNT" not in os.environ:
+                resolver = copy.copy(resolver)
+                resolver.op_account = self.entries.get("OP_ACCOUNT")
+            value = resolver.resolve(value)
         if "\0" in value:
             raise InvalidEncoding()
         return value

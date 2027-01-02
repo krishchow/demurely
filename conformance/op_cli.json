@@ -6,6 +6,7 @@
   {"name": "signed out", "stderr": "[ERROR] could not read secret 'op://vault/item/field': error initializing client: account is not signed in", "error": "AuthenticationRequired"},
   {"name": "no accounts", "stderr": "No accounts configured for use with 1Password CLI.", "error": "AuthenticationRequired"},
   {"name": "other account", "stderr": "error initializing client: found no accounts for filter \"SENSITIVE\"", "error": "AuthenticationRequired"},
+  {"name": "several accounts", "stderr": "error initializing client: multiple accounts found. Use the --account flag or set the OP_ACCOUNT environment variable to select an account.", "error": "AccountRequired"},
   {"name": "declined", "stderr": "error initializing client: authorization prompt dismissed, please try again", "error": "AuthenticationRequired"},
   {"name": "broken service account token", "stderr": "error initializing client: Validation: (failed to session.DecodeSACredentials)", "error": "AuthenticationRequired"},
   {"name": "no such vault", "stderr": "could not get item vault/item: \"vault\" isn't a vault in this account. Specify the vault with its ID or name.", "error": "SecretNotFound"},

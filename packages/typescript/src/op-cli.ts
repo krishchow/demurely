@@ -5,6 +5,7 @@ import * as E from "./generated.js";
 export function readOpCli(
   target: string,
   timeout: number = E.spec.op_cli.timeout * 1000,
+  account?: string,
 ): Promise<Uint8Array> {
   const ref = "op://" + target;
   return new Promise((ok, fail) => {
@@ -15,7 +16,12 @@ export function readOpCli(
         "human-readable",
         ref,
       ]),
-      { encoding: "buffer", timeout, killSignal: "SIGKILL" },
+      {
+        encoding: "buffer",
+        timeout,
+        killSignal: "SIGKILL",
+        env: account ? { ...process.env, OP_ACCOUNT: account } : process.env,
+      },
       (err, data, stderr) => {
         if (!err) return ok(data);
         if (err.code === "ENOENT") return fail(new E.DependencyMissing());

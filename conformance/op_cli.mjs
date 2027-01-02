@@ -1,7 +1,7 @@
 import * as d from "../packages/typescript/dist/index.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -43,6 +43,41 @@ test("op-cli cases", async (t) => {
           ...["--format", "human-readable", c.read ?? "op://vault/item/field"],
         ],
       );
+  }
+});
+
+test("op-cli account", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "demurely-"));
+  const before = { ...process.env };
+  t.after(() => {
+    process.env = before;
+    rmSync(dir, { recursive: true });
+  });
+  const file = join(dir, ".env");
+  const cases = JSON.parse(readFileSync(join(here, "op_account.json")));
+  for (const c of cases) {
+    writeFileSync(file, c.file);
+    Object.assign(process.env, {
+      PATH: here,
+      FAKE_OP_ARGS: join(dir, "args"),
+      FAKE_OP_STDOUT: "account",
+      FAKE_OP_STDERR: "",
+      FAKE_OP_SLEEP: "",
+    });
+    delete process.env.OP_ACCOUNT;
+    if (c.process) process.env.OP_ACCOUNT = c.process;
+    const resolver = new d.Resolver({
+      allowedSchemes: ["op-cli"],
+      override: c.override,
+    });
+    const values = await resolver.dotenv(file);
+    assert.equal(await values.get("A"), c.account, c.name);
+    // The account of one file does not stay with the resolver.
+    assert.equal(
+      await resolver.resolve("op-cli://a/b/c"),
+      c.process ?? "",
+      c.name,
+    );
   }
 });
 
