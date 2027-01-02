@@ -91,12 +91,19 @@ machine with a person at it: with the desktop app integration on, 1Password can
 ask for Touch ID or a password. It needs no service account and no vals.
 
 ```sh
-API_TOKEN=op-cli://Team/api/token     # in .env
-OP_ACCOUNT=team.1password.com demurely --op-cli run -- ./my-app
+# in .env
+OP_ACCOUNT=team.1password.com
+API_TOKEN=op-cli://Team/api/token
+
+# in the terminal
+demurely --op-cli run -- ./my-app
 ```
 
-Set OP_ACCOUNT when several accounts are signed in. In code allow the `op-cli`
-scheme. The wait is 60 seconds unless you set a timeout. For unattended jobs use
+Set OP_ACCOUNT when several accounts are signed in, as a plain value. It applies
+to the references in the same file, and one set in the process wins. Without it
+the lookup fails with `AccountRequired`, before 1Password asks anything.
+
+In code allow the `op-cli` scheme. The wait is 60 seconds unless you set a timeout. For unattended jobs use
 `op://` with a service account, below, or give `op` a service account token.
 `demurely run` reads each
 value once, when the command starts. The command then keeps it until it is

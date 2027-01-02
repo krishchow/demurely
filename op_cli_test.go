@@ -65,6 +65,51 @@ func TestOpCLI(t *testing.T) {
 	}
 }
 
+func TestOpCLIAccount(t *testing.T) {
+	b, e := os.ReadFile("conformance/op_account.json")
+	if e != nil {
+		t.Fatal(e)
+	}
+	var cases []struct {
+		Name, File, Process, Account string
+		Override                     bool
+	}
+	if e = json.Unmarshal(b, &cases); e != nil {
+		t.Fatal(e)
+	}
+	here, e := filepath.Abs("conformance")
+	if e != nil {
+		t.Fatal(e)
+	}
+	for _, c := range cases {
+		t.Run(c.Name, func(t *testing.T) {
+			file := filepath.Join(t.TempDir(), ".env")
+			if e := os.WriteFile(file, []byte(c.File), 0o600); e != nil {
+				t.Fatal(e)
+			}
+			t.Setenv("PATH", here)
+			t.Setenv("FAKE_OP_ARGS", file+".args")
+			t.Setenv("FAKE_OP_STDOUT", "account")
+			t.Setenv("OP_ACCOUNT", c.Process)
+			if c.Process == "" {
+				os.Unsetenv("OP_ACCOUNT")
+			}
+			r := Resolver{AllowedSchemes: []string{"op-cli"}, Override: c.Override}
+			d, e := r.Open(file)
+			if e != nil {
+				t.Fatal(e)
+			}
+			if v, e := d.Get(context.Background(), "A"); e != nil || v != c.Account {
+				t.Fatalf("got %q, %v", v, e)
+			}
+			// The account of one file does not stay with the resolver.
+			if v, e := r.Resolve(context.Background(), "op-cli://a/b/c"); e != nil || v != c.Process {
+				t.Fatalf("got %q, %v", v, e)
+			}
+		})
+	}
+}
+
 func TestOpAndOpCLIAreSeparate(t *testing.T) {
 	for ref, scheme := range map[string]string{"op://a/b/c": "op-cli", "op-cli://a/b/c": "op"} {
 		r := Resolver{AllowedSchemes: []string{scheme}, ValsBackends: []string{"op"}}

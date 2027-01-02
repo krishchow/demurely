@@ -1,5 +1,9 @@
 import argparse, os, sys
-from . import Resolver, ResolutionError
+from . import AccountRequired, Resolver, ResolutionError
+
+ACCOUNT_HINT = """Several 1Password accounts are signed in, and OP_ACCOUNT does not say which to use.
+Add OP_ACCOUNT=<address> to the env file or put it before the command.
+`op account list` shows the addresses."""
 
 
 def main():
@@ -44,6 +48,8 @@ def main():
             os.execvpe(cmd[0], cmd, {**os.environ, **r.dotenv_values(args.file)})
     except ResolutionError as error:
         print(error.code, file=sys.stderr)
+        if isinstance(error, AccountRequired):
+            print(ACCOUNT_HINT, file=sys.stderr)
         return 1
     except OSError:
         print("Cannot execute command", file=sys.stderr)

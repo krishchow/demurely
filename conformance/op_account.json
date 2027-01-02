@@ -1,0 +1,9 @@
+[
+  {"name": "beside the reference", "file": "OP_ACCOUNT=team.example\nA=op-cli://vault/item/field", "account": "team.example"},
+  {"name": "after the reference", "file": "A=op-cli://vault/item/field\nOP_ACCOUNT=team.example", "account": "team.example"},
+  {"name": "the process decides", "file": "OP_ACCOUNT=team.example\nA=op-cli://vault/item/field", "process": "mine.example", "account": "mine.example"},
+  {"name": "the file decides with override", "file": "OP_ACCOUNT=team.example\nA=op-cli://vault/item/field", "process": "mine.example", "override": true, "account": "team.example"},
+  {"name": "only the process", "file": "A=op-cli://vault/item/field", "process": "mine.example", "account": "mine.example"},
+  {"name": "only the process, with override", "file": "A=op-cli://vault/item/field", "process": "mine.example", "override": true, "account": "mine.example"},
+  {"name": "none", "file": "A=op-cli://vault/item/field", "account": ""}
+]

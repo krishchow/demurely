@@ -8,6 +8,7 @@ const UnsupportedProvider Code = "UnsupportedProvider"
 const DependencyMissing Code = "DependencyMissing"
 const SecretNotFound Code = "SecretNotFound"
 const AuthenticationRequired Code = "AuthenticationRequired"
+const AccountRequired Code = "AccountRequired"
 const PermissionDenied Code = "PermissionDenied"
 const StoreLocked Code = "StoreLocked"
 const ProviderUnavailable Code = "ProviderUnavailable"
@@ -30,6 +31,7 @@ var opErrors = []struct {
 	{regexp.MustCompile("isn't an? (vault|item|field)|does not have a field"), SecretNotFound},
 	{regexp.MustCompile("not (currently )?signed in|no accounts? configured|found no accounts|session expired|service account token|sacredentials|authorization (prompt dismissed|denied|timeout)"), AuthenticationRequired},
 	{regexp.MustCompile("forbidden"), PermissionDenied},
+	{regexp.MustCompile("multiple accounts found"), AccountRequired},
 }
 var patterns = map[string]*regexp.Regexp{
 	"env":     regexp.MustCompile("^[A-Za-z_][A-Za-z0-9_]*$"),

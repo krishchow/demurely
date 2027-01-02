@@ -1,1 +1,1 @@
-["InvalidReference","UnsupportedProvider","DependencyMissing","SecretNotFound","AuthenticationRequired","PermissionDenied","StoreLocked","ProviderUnavailable","ResolutionTimeout","InvalidEncoding"]
+["InvalidReference","UnsupportedProvider","DependencyMissing","SecretNotFound","AuthenticationRequired","AccountRequired","PermissionDenied","StoreLocked","ProviderUnavailable","ResolutionTimeout","InvalidEncoding"]

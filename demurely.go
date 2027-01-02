@@ -25,6 +25,7 @@ type Resolver struct {
 	Providers                               map[string]Provider
 	Strict, Override                        bool
 	Timeout                                 time.Duration
+	opAccount                               string
 }
 
 func Resolve(ctx context.Context, ref string) (string, error) { return Resolver{}.Resolve(ctx, ref) }
@@ -156,7 +157,7 @@ func (r Resolver) ResolveBytes(ctx context.Context, ref string) ([]byte, error) 
 	case "keyring":
 		return native(ctx, target)
 	case "op-cli":
-		return opCLI(ctx, target)
+		return opCLI(ctx, target, r.opAccount)
 	case "vault":
 		b, e := r.vault(ctx, target)
 		if ctx.Err() != nil {
@@ -271,8 +272,12 @@ func (d *Dotenv) Get(ctx context.Context, k string) (string, error) {
 	}
 	m := scheme.FindStringSubmatch(v)
 	if m != nil && (d.r.Strict || patterns[m[1]] != nil || strings.HasPrefix(m[1], "ref+") || d.r.Providers[m[1]] != nil) {
+		r := d.r
+		if _, set := os.LookupEnv("OP_ACCOUNT"); !set || r.Override {
+			r.opAccount = d.entries["OP_ACCOUNT"]
+		}
 		var e error
-		v, e = d.r.Resolve(ctx, v)
+		v, e = r.Resolve(ctx, v)
 		if e != nil {
 			return "", e
 		}
